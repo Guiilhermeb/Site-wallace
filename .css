@@ -1,0 +1,229 @@
+/* Importando a fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* Usando variáveis CSS (:root) para definir as cores.
+  Fica mais fácil de manter e alterar o tema!
+*/
+:root {
+  --primary-color: #0077b6;
+  --secondary-color: #90e0ef;
+  --text-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --heart-color-1: rgba(255, 255, 255, 0.4);
+  --heart-color-2: rgba(0, 183, 255, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--text-color);
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh; /* Garante que o gradiente cubra a tela toda */
+}
+
+.hero {
+  padding: 80px 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px var(--shadow-color);
+}
+
+.subtitle {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  animation: slideIn 2s ease-in-out;
+}
+
+.message {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  animation: fadeUp 2s ease-in-out;
+}
+
+/* 🌈 Seção do contador do amor */
+.love-counter-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px;
+  background: linear-gradient(270deg, #0077b6, #00b4d8, #90e0ef);
+  background-size: 600% 600%;
+  animation: gradientShift 10s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💞 Corações flutuantes */
+.floating-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.counter-content {
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 2s ease-in-out;
+}
+
+.counter-content h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+#loveCounter {
+  font-size: 1.4em;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* 🎵 Playlist */
+.playlist-section {
+  margin: 60px auto;
+  padding: 0 20px; /* Adicionado padding para telas menores */
+  text-align: center;
+  animation: fadeUp 2s ease-in-out;
+}
+
+.playlist-section h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.playlist-section p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+.qr-code img {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px var(--shadow-color);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.qr-code img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px var(--shadow-color);
+}
+
+footer {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 1em;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* ✨ Animações (existentes) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* CSS DO CORAÇÃO MOVIDO DO JS PARA CÁ
+*/
+.heart {
+  position: absolute;
+  bottom: -20px; /* Começa de baixo */
+  width: 20px;
+  height: 20px;
+  background: var(--heart-color-1);
+  transform: rotate(45deg);
+  animation: float 8s linear infinite;
+  z-index: 0;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--heart-color-2);
+  border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+/* Animação do coração movida para o CSS */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    /* Anima para subir (eixo Y negativo) */
+    transform: translateY(-100vh) rotate(45deg); 
+    opacity: 0;
+  }
+}
+/* ... (todo o seu CSS anterior) ... */
+
+/* 🎵 Estilos do Botão de Música */
+#music-toggle {
+  position: fixed; /* Fica fixo na tela */
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 50%; /* Botão redondo */
+  font-size: 24px; /* Tamanho do emoji */
+  line-height: 0; /* Alinha o emoji */
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s;
+  z-index: 100; /* Garante que fique por cima de tudo */
+}
+
+#music-toggle:hover {
+  transform: scale(1.1);
+  background-color: var(--secondary-color);
+  color: #333;
+}
+
+/* Animação Pulsante (só quando tem a classe .pulsing) */
+.pulsing {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
